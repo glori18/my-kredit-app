@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hitung Angsuran Kredit Mobil</title>
+</head>
+<body>
+  <h2>Aplikasi Kredit Mobil - IMS Finance</h2>
+
+  <form>
+    <label>Harga Mobil (OTR): </label>
+    <input type="number" id="otr" value="240000000"><br><br>
+
+    <label>DP (%): </label>
+    <input type="number" id="dp" value="20"><br><br>
+
+    <label>Jangka Waktu (bulan): </label>
+    <input type="number" id="jangka" value="18"><br><br>
+
+    <button type="button" onclick="hitungAngsuran()">Hitung Angsuran</button>
+  </form>
+
+  <h3>Hasil Perhitungan:</h3>
+  <div id="hasil"></div>
+
+  <script>
+    function hitungAngsuran() {
+      let OTR = parseFloat(document.getElementById("otr").value);
+      let DPpersen = parseFloat(document.getElementById("dp").value) / 100;
+      let jangkaWaktu = parseInt(document.getElementById("jangka").value);
+
+      let DP = OTR * DPpersen;
+      let pokokUtang = OTR - DP;
+
+      // Tentukan bunga sesuai flowchart
+      let bunga = 0;
+      if (jangkaWaktu <= 12) {
+        bunga = 0.12;
+      } else if (jangkaWaktu > 12 && jangkaWaktu <= 24) {
+        bunga = 0.14;
+      } else if (jangkaWaktu > 24) {
+        bunga = 0.165;
+      }
+
+      let total = pokokUtang + (pokokUtang * bunga);
+      let angsuran = total / jangkaWaktu;
+
+      // Tampilkan hasil
+      document.getElementById("hasil").innerHTML =
+        "Harga Mobil (OTR): Rp " + OTR.toLocaleString() + "<br>" +
+        "DP (" + (DPpersen * 100) + "%): Rp " + DP.toLocaleString() + "<br>" +
+        "Pokok Utang: Rp " + pokokUtang.toLocaleString() + "<br>" +
+        "Jangka Waktu: " + jangkaWaktu + " bulan<br>" +
+        "Bunga: " + (bunga * 100) + "%<br>" +
+        "<b>Angsuran per bulan: Rp " + angsuran.toLocaleString() + "</b>";
+    }
+  </script>
+</body>
+</html>
